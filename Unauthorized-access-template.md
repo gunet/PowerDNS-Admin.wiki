@@ -1,0 +1,2 @@
+A simple error template, displayed when users don't have any rights (simple PDA-User with no domains or accounts) to their name in the application.
+> [Unauthorized Access Page Pull Request](https://github.com/ngoduykhanh/PowerDNS-Admin/pull/974)
