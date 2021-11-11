@@ -8,5 +8,6 @@ That includes every *PDA-User* that has **neither Accounts nor Domains** registe
 
 PowerDNS-Admin philosophy currently states that, when this setting is toggled on, Users can create their own Domains if and only if they belong to an Account, but when toggled off Users are ineligible to create a Domain. Additionally, Users that don't have any Account also can't create a Domain.
 
-Following that logic, every *PDA-User* that technically is **unable to create a Domain and also has zero Domains**, is prohibited from entering the application 
+Following that logic, every *PDA-User* that technically is **unable to create a Domain and also has zero Domains**, is prohibited from entering the application.
+
 > [Unauthorized Access Page Pull Request](https://github.com/ngoduykhanh/PowerDNS-Admin/pull/974)
