@@ -1,0 +1,5 @@
+**PowerDNS**-Admin has offered **SAML** authentication for years, but in order to be enabled and set up, it had to be painstakingly configured in the development configuration file. Moreover, some useful settings and flags were not togglable through the config, and required editing the source code to be accessed. This feature exposes all useful SAML settings in the UI, while providing rich help material to assist the user.
+
+<a href="https://ibb.co/NS5XZt5"><img src="https://i.ibb.co/tXgS8Qg/saml-settings1.png" alt="saml-settings1" border="0"></a>
+<a href="https://ibb.co/mHMFkz1"><img src="https://i.ibb.co/sFMJn3k/saml-settings2.png" alt="saml-settings2" border="0"></a>
+<a href="https://ibb.co/bdcDtb0"><img src="https://i.ibb.co/YjHwg0C/saml-settings4.png" alt="saml-settings3" border="0"></a>
