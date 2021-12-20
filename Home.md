@@ -2,7 +2,7 @@ Welcome to the wiki page of GUnet's PowerDNS-Admin!
 
 ### _Implemented Features._
 * [Unauthorized Access Template](https://github.com/gunet/PowerDNS-Admin/wiki/Unauthorized-access-template)
-* [Configure PDA user privileges based On LDAP or OIDC Attributes](https://github.com/gunet/PowerDNS-Admin/wiki/Configure-PDA-user-privileges-based-On-LDAP-or-OIDC-Attributes)
+* [Configure PDA user privileges based On LDAP, OIDC or SAML Attributes](https://github.com/gunet/PowerDNS-Admin/wiki/Configure-PDA-user-privileges-based-On-LDAP,-OIDC-or-SAML-Attributes)
 * [Domain Changelog & History Overhaul](https://github.com/gunet/PowerDNS-Admin/wiki/Domain-Changelog-&-History-Overhaul)
 * [Local Authentication Additions](https://github.com/gunet/PowerDNS-Admin/wiki/Local-Authentication-Additions)
 * [SAML Configuration UI](https://github.com/gunet/PowerDNS-Admin/wiki/SAML-Configuration-Interface)
