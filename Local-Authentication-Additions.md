@@ -1,9 +1,9 @@
 Our team specializes on identity security, and as such, cannot stress enough the importance of external authentication services, such as OIDC or SAML. However, we understand that in some limited scenarios, Local DB authentication is the only possible solution. For this reason, we have increased the security of local authentication, by introducing [Local Password Quality Requirements](https://github.com/ngoduykhanh/PowerDNS-Admin/pull/1054) and the option to [force OTP authentication](https://github.com/ngoduykhanh/PowerDNS-Admin/pull/1051) for all local users in every login. Both of these features have been requested by the community, in issues [#989](https://github.com/ngoduykhanh/PowerDNS-Admin/issues/989) and [#1010](https://github.com/ngoduykhanh/PowerDNS-Admin/issues/1010) respectively.
 
 
-### Local Password Complexity Requirements
+### Local Password Strength Checks
 
-Administrators can now choose between two ways to ensure that new Users have a secure password. They can either use a complexity requirements system, which can be configured according to the administrators' needs, or they can rely on the _zxcvbn_ password library.
+Administrators can now choose between two ways to ensure that new Users have a secure password. They can either use a conventional password strength checker, which can be configured according to the administrators' needs, or they can rely on the _zxcvbn_ library for heuristic password strength checks.
 
 The former solution offers more direct user guidance and is heavily customizable, while the latter is a widely-used library, even featuring detection of leaked online passwords.
 
@@ -14,7 +14,7 @@ When choosing a password, users are provided with interactive feedback, assistin
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/K7WtfPb/password-library.png" alt="Password-Library" border="0"></a>
 
-The enforcement method can be chosen in Administrator Settings. For the character specific password policy, attributes such as the minimum length, the minimum number of capital letters, or the minimum number of special characters required can also be configured there, while for the zxcvbn library, a level of complexity can be chosen.
+The enforcement method can be chosen in Administrator Settings. For the conventional password strength check, attributes such as the minimum length, the minimum number of capital letters, or the minimum number of special characters required can also be configured there, while for the heuristic strength checking method, a level of complexity can be chosen.
 
 <a href="https://ibb.co/q5bYKXr"><img src="https://i.ibb.co/zJKVpj4/password-settings.png" alt="Authentication-General-Settings" border="0"></a>
 
