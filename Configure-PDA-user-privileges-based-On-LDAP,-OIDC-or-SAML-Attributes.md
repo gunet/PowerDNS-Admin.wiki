@@ -4,7 +4,7 @@ Such mechanism, in its complete form, is tailored for projects/applications like
 
 While fragments of auto provisioning, especially regarding roles, were already here and there in PDA, the methods were either **protocol specific** (e.g. the _LDAP group membership_), **not completed** (e.g. the _OIDC Account autoprovisioning_, which focused on User-Account associations & Account auto-creations), or **Administrator-oriented** (e.g. the _SAML attribute_ used to get admin status from). Thus, we introduced the encoding of all privileges in a URN syntax value, that all authentication services can convey via a corresponding **attribute**. 
 
-Auto provisioning makes use of an attribute located in the User's object. In general, specifics about this attribute like it's _title_ or its _semantic_ within the context of a project (or within the context of an Authentication Provider) are left up to the project manager's discretion. The only limitation is that it should only consist of **Directory or ASCII type Strings**. There is a wide range of attributes that fulfil this criterion amongst different Authenticating Protocols, however a good example is [eduPersonEntitlement](https://www.switch.ch/aai/support/documents/attributes/edupersonentitlement/).
+Auto provisioning makes use of an attribute located in the User's object. In general, specifics about this attribute like its _title_ or its _semantic_ within the context of a project (or within the context of an Authentication Provider) are left up to the project manager's discretion. The only limitation is that it should only consist of **Directory or ASCII type Strings**. There is a wide range of attributes that fulfil this criterion amongst different Authenticating Protocols, however a good example is [eduPersonEntitlement](https://www.switch.ch/aai/support/documents/attributes/edupersonentitlement/).
 
 The allowed syntax for records inside the attribute of the user's object is:
 
@@ -31,7 +31,7 @@ To keep users' privileges in-sync between the PDA's database and the LDAP, OIDC 
 
 If toggled **on**, LDAP/OIDC/SAML entries that have no valid "powerdns-admin" records to their object's attribute, will **lose all their associations** with any domain or account, also reverting to a PDA-User in the process, despite their current role in the local db. If toggled **off**, in the same scenario they get to **keep their existing associations** and their current PDA-Role. 
 
-PowerDNS-Admin Auto provisioning follows an additive policy regarding User's **Associations with Domains and Accounts**. At the end of the Authorization process, a User will have obtained the **exact number of Associations** discovered in his object. However, a user's **Role** in the application will be decided by the **highest rank** (1.Administrator, 2.Operator, 3.User) **found** amongst his valid Entitlement attributes. 
+PowerDNS-Admin Auto provisioning follows an additive policy regarding User's **Associations with Domains and Accounts**. At the end of the Authorization process, a User will have obtained the **exact number of Associations** discovered in his object. However, a user's **Role** in the application will be decided by the **highest rank** (1. Administrator, 2. Operator, 3. User) **found** amongst his valid Entitlement attributes. 
 
 Below we demonstrate how to enable and configure Roles&Associations Provisioning during LDAP, OIDC and SAML authentication.
  
@@ -84,4 +84,4 @@ Below we demonstrate how to enable and configure Roles&Associations Provisioning
 
 <a href="https://ibb.co/Y35gC6S"><img src="https://i.ibb.co/f23JgbW/saml-autoprovision.png" alt="SAML-Autoprovision-Settings" border="0"></a>
 
-At the time of writing, our team is currently working on another provisioning provisioning feature on top of the **generic Oauth authentication** method.
+At the time of writing, our team is currently working on another provisioning feature on top of the **generic Oauth** Authentication Protocoll.
