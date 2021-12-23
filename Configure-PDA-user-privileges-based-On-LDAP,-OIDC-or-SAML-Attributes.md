@@ -1,4 +1,10 @@
-Provisioning the roles and the associations of a user based on an attribute in his object, is a very useful practice for a variety of reasons, and can be implemented across multiple authentication providers for PDA. Below we demonstrate how to enable and configure Roles&Associations Provisioning during LDAP, OIDC and SAML authentication.
+Provisioning the roles and the associations of a user based on an attribute in his object is widely regarded as an extremely useful practice. Larger organizations often have many active applications such as PowerDNS-Admin. Therefore, the need arises for there to be a central management mechanism that monitors every application available. 
+
+Such mechanism, in its complete form, is tailored for projects/applications like PowerDNS-Admin, as it provides an automated and mistake proof flow that can be reiterated across multiple Authentication Providers that PDA already utilizes. 
+
+While fragments of auto provisioning, especially regarding roles, were already here and there in PDA, the methods were either **protocol specific** (e.g. the _LDAP group membership_), **not completed** (e.g. the _OIDC Account autoprovisioning_, which focused on User-Account associations & Account auto-creations), or **Administrator-oriented** (e.g. the _SAML attribute_ used to get admin status from). Thus, we introduced the encoding of all privileges in a URN syntax value, that all authentication services can convey via a corresponding **attribute**. 
+
+In general, specifics about this attribute like it's _title_ or its _semantic_ within the context of a project (or within the context of a Authentication Provider) are left up to the project manager's discretion. The only limitation is that it should only consist of **Directory or ASCII type Strings**. There is a wide range of attributes that fulfil this criterion amongst different Authenticating Protocols, however a good example is [eduPersonEntitlement](https://www.switch.ch/aai/support/documents/attributes/edupersonentitlement/).
 
 The allowed syntax for records inside the attribute of the user's object is:
 
@@ -9,16 +15,20 @@ else:
     syntax:=prefix:"powerdns-admin":PDA-Role:<domain>:<account>
 
 where prefix is given by an admin of PDA in the configurable field "ADVANCE:Urn prefix".
-
-i.e. some valid urn values could be:
-urn:yourNID:yourOrganization:powerdns-admin:Administrator
-urn:yourNID:yourOrganization:powerdns-admin:User:example.com            (supposing there is a domain in the local db called "example.com")
-urn:yourNID:yourOrganization:powerdns-admin:User:example.com:examplenet (supposing there is an account in the local db called "examplenet")
-urn:yourNID:yourOrganization:powerdns-admin:User::examplenet 
 ```
+
+Some examples complying with the syntax above are:
+> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
+> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
+> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
+> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
+
+
 Note: To use Roles&Associations Provisioning in it's fullest potential, the domains and the accounts provided in the entries must already exist, or else entries with no match in the local db will be skipped.
 
 In order to keep users' privileges in-sync between the PDA's database and the LDAP, OIDC or SAML, when no valid "powerdns-admin" values are found for the logged-in user, PDA will purge all privileges from the local database for this user. To avoid unintentional wipe outs of existing PDA privileges especially when admins enable this feature for the first time, the option "Purge Roles if empty" is also available. If toggled on, LDAP/OIDC/SAML entries that have no valid "powerdns-admin" records to their object's attribute, will lose all their associations with any domain or account, also reverting to a PDA-User in the process, despite their current role in the local db. If toggled off, in the same scenario they get to keep their existing associations and their current PDA-Role. 
+
+PowerDNS-Admin Auto provisioning follows an additive policy regarding User's Associations
 
 ### How to configure LDAP Roles Autoprovisioning:
 1) Login as an admin to PowerDNS Admin.
