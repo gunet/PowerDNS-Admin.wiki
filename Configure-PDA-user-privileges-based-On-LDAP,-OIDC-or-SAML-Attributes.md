@@ -4,7 +4,7 @@ Such mechanism, in its complete form, is tailored for projects/applications like
 
 While fragments of auto provisioning, especially regarding roles, were already here and there in PDA, the methods were either **protocol specific** (e.g. the _LDAP group membership_), **not completed** (e.g. the _OIDC Account autoprovisioning_, which focused on User-Account associations & Account auto-creations), or **Administrator-oriented** (e.g. the _SAML attribute_ used to get admin status from). Thus, we introduced the encoding of all privileges in a URN syntax value, that all authentication services can convey via a corresponding **attribute**. 
 
-In general, specifics about this attribute like it's _title_ or its _semantic_ within the context of a project (or within the context of a Authentication Provider) are left up to the project manager's discretion. The only limitation is that it should only consist of **Directory or ASCII type Strings**. There is a wide range of attributes that fulfil this criterion amongst different Authenticating Protocols, however a good example is [eduPersonEntitlement](https://www.switch.ch/aai/support/documents/attributes/edupersonentitlement/).
+Auto provisioning makes use of an attribute located in the User's object. In general, specifics about this attribute like it's _title_ or its _semantic_ within the context of a project (or within the context of an Authentication Provider) are left up to the project manager's discretion. The only limitation is that it should only consist of **Directory or ASCII type Strings**. There is a wide range of attributes that fulfil this criterion amongst different Authenticating Protocols, however a good example is [eduPersonEntitlement](https://www.switch.ch/aai/support/documents/attributes/edupersonentitlement/).
 
 The allowed syntax for records inside the attribute of the user's object is:
 
@@ -16,20 +16,25 @@ else:
 
 where prefix is given by an admin of PDA in the configurable field "ADVANCE:Urn prefix".
 ```
+**WARNING!** The *prefix* must follow the Context-free Grammar stated in RFC no.[8141](https://datatracker.ietf.org/doc/html/rfc8141).
 
 Some examples complying with the syntax above are:
-> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
-> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
-> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
-> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a Administrator)_
+> **urn:mace:organization.com:powerdns-admin:Administrator**  _(to set user as a **Administrator**.)_  
+> **urn:mace:organization.com:powerdns-admin:User:example.com**  _(to give user access to domain **example.com**.)_  
+> **urn:mace:organization.com:powerdns-admin:User:example.com:examplenet**  _(to give user access to domain **example.com** and add them to account **example.net**.)_  
+> **urn:mace:organization.com:powerdns-admin:User::examplenet**  _(to add user to account **example.net**.)_
 
 
-Note: To use Roles&Associations Provisioning in it's fullest potential, the domains and the accounts provided in the entries must already exist, or else entries with no match in the local db will be skipped.
+Note: To use Roles&Associations Provisioning in its fullest potential, the **domains and accounts** provided in the entries **must already exist**, or else entries with no match in the local dB will be skipped.
 
-In order to keep users' privileges in-sync between the PDA's database and the LDAP, OIDC or SAML, when no valid "powerdns-admin" values are found for the logged-in user, PDA will purge all privileges from the local database for this user. To avoid unintentional wipe outs of existing PDA privileges especially when admins enable this feature for the first time, the option "Purge Roles if empty" is also available. If toggled on, LDAP/OIDC/SAML entries that have no valid "powerdns-admin" records to their object's attribute, will lose all their associations with any domain or account, also reverting to a PDA-User in the process, despite their current role in the local db. If toggled off, in the same scenario they get to keep their existing associations and their current PDA-Role. 
+To keep users' privileges in-sync between the PDA's database and the LDAP, OIDC or SAML, when no valid "powerdns-admin" values are found for the logged-in user, PDA will purge all privileges from the local database for this user. To avoid unintentional wipe outs of existing PDA privileges especially when admins enable this feature for the first time, the option ***"Purge Roles if empty"*** is also available. 
 
-PowerDNS-Admin Auto provisioning follows an additive policy regarding User's Associations
+If toggled **on**, LDAP/OIDC/SAML entries that have no valid "powerdns-admin" records to their object's attribute, will **lose all their associations** with any domain or account, also reverting to a PDA-User in the process, despite their current role in the local db. If toggled **off**, in the same scenario they get to **keep their existing associations** and their current PDA-Role. 
 
+PowerDNS-Admin Auto provisioning follows an additive policy regarding User's **Associations with Domains and Accounts**. At the end of the Authorization process, a User will have obtained the **exact number of Associations** discovered in his object. However, a user's **Role** in the application will be decided by the **highest rank** (1.Administrator, 2.Operator, 3.User) **found** amongst his valid Entitlement attributes. 
+
+Below we demonstrate how to enable and configure Roles&Associations Provisioning during LDAP, OIDC and SAML authentication.
+ 
 ### How to configure LDAP Roles Autoprovisioning:
 1) Login as an admin to PowerDNS Admin.
 2) Go to Settings --> Authentication.
@@ -78,3 +83,5 @@ PowerDNS-Admin Auto provisioning follows an additive policy regarding User's Ass
 8) Click Save.
 
 <a href="https://ibb.co/Y35gC6S"><img src="https://i.ibb.co/f23JgbW/saml-autoprovision.png" alt="SAML-Autoprovision-Settings" border="0"></a>
+
+At the time of writing, our team is currently working on another provisioning provisioning feature on top of the **generic Oauth authentication** method.
