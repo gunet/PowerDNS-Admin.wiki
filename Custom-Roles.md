@@ -26,15 +26,24 @@ The "View and edit all domains" setting for non-administrative users allows them
 
 Finally, the "Records" Setting page has been removed, along with some Basic settings regarding global User access to Domain Creation, Domain Removal, History records and DNSSEC configuration, as they were deprecated and moved to each Role's edit page.
 
-## Known Issues:
-1. You must execute `flask db upgrade` before running PowerDNS-Admin with the Custom Roles feature, if you are coming from a previous version (before February 2022).
+## Compatibility with previous versions
+You must execute `flask db upgrade` before running PowerDNS-Admin with the Custom Roles feature, if you are coming from a previous version.
 
-2. When viewing a Domain's records, a [bug](https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1098) occurs and special HTML characters in Record text fields (such as the comment, or a TXT record's data) are automatically escaped and replaced with their encoded version. For example, `<` is encoded as `&lt;`, while `&` is encoded as `&amp;`.
+The upgrade process does not affect existing users or existing Role behaviour. Specifically:
+
+1. After upgrading, all users keep their existing Roles.
+2. The defualt "Administrator" role behaviour remains unchanged.
+3. The default "Operator" role is initially unchanged, with all the togglable features enabled.
+4. The default "User" role has all options initially disabled, meaning that, for example, you will have to reselect "Allow user to create domain" for the User role, if you were using that setting previously.
+
+
+## Known Issues
+ - When viewing a Domain's records, a [bug](https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1098) occurs and special HTML characters in Record text fields (such as the comment, or a TXT record's data) are automatically escaped and replaced with their encoded version. For example, `<` is encoded as `&lt;`, while `&` is encoded as `&amp;`.
 If a special HTML character is located inside a Record in which the user has Read-only access, this bug actually edits its content, meaning that the user is not allowed to Apply any changes they have made to that Domain, as they supposedly try to edit a Record type they do not have access to. Making matters worse, every encoded HTML character starts with `&`, so changes are made recursively and comments can become infinitely long.
 Until this breaking bug is fixed, our workaround is either to remove such special characters from comments, or to give Write access to the record type of the problematic record.
 
 
-## Screenshots in function:
+## Screenshots in function
 
 <a href="https://ibb.co/x6sHTY3"><img src="https://i.ibb.co/yqRSjpV/powerdns-admin-manage-roles-cr.png" alt="powerdns-admin-manage-roles" border="0"></a>
 
