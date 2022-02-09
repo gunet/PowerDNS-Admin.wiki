@@ -6,5 +6,6 @@ Welcome to the wiki page of GUnet's PowerDNS-Admin!
 * [Domain Changelog & History Overhaul](https://github.com/gunet/PowerDNS-Admin/wiki/Domain-Changelog-&-History-Overhaul)
 * [Local Authentication Additions](https://github.com/gunet/PowerDNS-Admin/wiki/Local-Authentication-Additions)
 * [SAML Configuration UI](https://github.com/gunet/PowerDNS-Admin/wiki/SAML-Configuration-Interface)
+* [Custom Roles](https://github.com/gunet/PowerDNS-Admin/wiki/Custom-Roles)
 ### _Comparing PowerDNS-Admin with the competition._
 * [PowerDNS-Admin vs DNS-UI](https://www.slideshare.net/barbarousisk/powerdnsadmin-vs-dnsui)
