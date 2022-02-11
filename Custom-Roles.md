@@ -2,8 +2,14 @@ PowerDNS-Admin is an administrative tool that may be used by organizations featu
 
 Previous versions of the application provided three roles: the "Administrator" and "Operator", which were administrative roles, and the non-administrative "User" role. There was little difference between the "Administrator" and "Operator" roles, mostly in Setting access, and all unprivileged users were lumped into the "User" role, with global settings controlling access to features such as Domain creation/removal and History. The granularity of these roles was not sufficient for some use cases. While some non-administrative Users may need access to create a new Domain, for example, granting all users of the application permission to create a Domain is a potential vulnerability.
 
-This update adds a "Roles" tab to the administrative menu. Administrators can always access this tab, while Operator access to Roles can be toggled. The "Roles" tab lists all existing Roles and gives the option to create a new Role, edit the existing ones, or remove any non-standard Roles.
+This update adds a "Roles" tab to the administrative menu. Administrators can always access this tab, while Operator access to Roles can be toggled. The "Roles" tab lists all existing Roles and gives the option to create a new custom Role, edit the existing ones, or remove any non-standard Roles.
 
+All custom roles are built upon the limited "User" role. Administrator or Operator privileges cannot be simulated by any new Role.
+### Role Privileges Chart
+<a href="https://ibb.co/qC73qHC"><img src="https://i.ibb.co/FXmLZQX/Power-DNS-Admin-Role-Privileges.png" alt="Power-DNS-Admin-Role-Privileges" border="0"></a>
+* A tick  (✔) indicates the Role can always perform this action
+* A cross (✖) indicates the Role can never  perform this action
+* **OPT** indicates that this action can be enabled or disabled for this Role through its Settings.
 
 When editing a role, the edit-role template is comprised of 4 sections (Edit role, DNS Record Access, Access control and specific permissions control).
 
