@@ -31,7 +31,11 @@ To keep users' privileges in-sync between the PDA's database and the LDAP, OIDC 
 
 If toggled **on**, LDAP/OIDC/SAML entries that have no valid "powerdns-admin" records to their object's attribute, will **lose all their associations** with any domain or account, also reverting to a PDA-User in the process, despite their current role in the local db. If toggled **off**, in the same scenario they get to **keep their existing associations** and their current PDA-Role. 
 
-PowerDNS-Admin Auto provisioning follows an additive policy regarding User's **Associations with Domains and Accounts**. At the end of the Authorization process, a User will have obtained the **exact number of Associations** discovered in his object. However, a user's **Role** in the application will be decided by the **highest rank** (1. Administrator, 2. Operator, 3. User) **found** amongst his valid Entitlement attributes. 
+### Handling Multiple Attributes
+
+PowerDNS-Admin Autoprovisioning follows an additive policy regarding User's **Associations with Domains and Accounts**. At the end of the Authorization process, a User will have obtained the **exact number of Associations** discovered in his object. However, a user's **Role** in the application will be decided by the **highest rank** found amongst his valid Entitlement attributes.
+
+The Rank of Each Role is determined based on the privileges associated with it. The **Administrator** Role is always the most powerful, followed by the **Operator** Role. **Custom Roles** and the **User** Role are sorted dynamically, using an algorithm which calculates their hierarchy according to the features they have access to. If a Custom Role has identical privileges with the default User role, the Custom Role is ranked higher. If two Custom Roles have identical privileges, their rank is chosen arbitrarily.
 
 Below we demonstrate how to enable and configure Roles&Associations Provisioning during LDAP, OIDC and SAML authentication.
  
@@ -84,4 +88,4 @@ Below we demonstrate how to enable and configure Roles&Associations Provisioning
 
 <a href="https://ibb.co/Y35gC6S"><img src="https://i.ibb.co/f23JgbW/saml-autoprovision.png" alt="SAML-Autoprovision-Settings" border="0"></a>
 
-At the time of writing, our team is currently working on another provisioning feature on top of the **generic Oauth** Authentication Protocoll.
+At the time of writing, our team is currently working on another provisioning feature on top of the **generic Oauth** Authentication Protocol.
